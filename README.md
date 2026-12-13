@@ -121,17 +121,47 @@ Edit `.env` with your credentials:
 | `MODEL_GENERATE` | ➖ | `gpt-4o` | Model used for final answer synthesis |
 | `LLAMA_CLOUD_API_KEY` | ➖ | *(empty)* | Optional LlamaParse key for layout-aware PDF parsing |
 
-### 5. Start Neo4j
+### 5. Start Neo4j (Choose Local Docker or Cloud)
 
-**Local Docker (Neo4j 2026.x)**
+You can run Neo4j locally with Docker **or** use **Neo4j AuraDB** in the cloud with zero local installation. All notebooks work with both — just update `NEO4J_URI` in `.env`.
+
+<details open>
+<summary><strong>☁️ Option A: Neo4j AuraDB Free (Cloud — Recommended for Students)</strong></summary>
+
+1. Go to the **[Neo4j Aura Console](https://console.neo4j.io/)** and sign up / log in (GitHub or Google login works; no credit card required for Free).
+2. Click **Create Instance** → choose **AuraDB Free** → pick a region close to you and click **Create**.
+3. On the **Connection Details** screen (shown once), copy or download your credentials:
+   - **Connection URI:** `neo4j+s://<your-instance-id>.databases.neo4j.io`
+   - **Username:** `neo4j`
+   - **Password:** the generated password (save the `.txt` credentials file if offered)
+4. Update your `.env` file:
+   ```env
+   NEO4J_URI=neo4j+s://<your-instance-id>.databases.neo4j.io
+   NEO4J_USERNAME=neo4j
+   NEO4J_PASSWORD=<your-generated-password>
+   ```
+5. Wait ~30–60 seconds until the instance status turns **Running** (green) in the console, then open **Explore** / **Query** in the Aura Console to verify connectivity (`RETURN 1;`).
+
+AuraDB Free includes native vector indexes, full-text search, and **APOC Core** pre-installed — everything Notebooks **01–03** need.
+
+> [!WARNING]
+> **Classroom sharing tip:** Avoid having an entire class write to one shared AuraDB instance at the same time. `01_kg_from_documents.ipynb` runs `MATCH (n) DETACH DELETE n` to reset the graph, which would wipe other students' data. Have each student create their own free instance (takes ~1 minute), or use one shared AuraDB instance solely for instructor-led demos.
+</details>
+
+<details>
+<summary><strong>🐳 Option B: Local Docker (Neo4j 2026.x)</strong></summary>
+
 ```bash
 docker run --name neo4j -p 7474:7474 -p 7687:7687 \
   -e NEO4J_AUTH=neo4j/password neo4j:latest
 ```
-Open **Neo4j Browser** at [http://localhost:7474](http://localhost:7474) and log in with `neo4j` / `password`.
-
-**Cloud (AuraDB Free)**
-Create a free instance in the [Neo4j Aura console](https://console.neo4j.io/), copy the `neo4j+s://...` connection URI and generated password into `.env`.
+Open **Neo4j Browser** at [http://localhost:7474](http://localhost:7474) and log in with `neo4j` / `password`. Keep the default `.env` values:
+```env
+NEO4J_URI=bolt://localhost:7687
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=password
+```
+</details>
 
 ### 6. Prepare Sample Documents (Optional)
 
