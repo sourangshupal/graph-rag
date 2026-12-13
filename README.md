@@ -49,7 +49,10 @@ flowchart LR
 | 📚 | [`05_graphrag_ontologies.md`](05_graphrag_ontologies.md) | Reference | Production domain ontologies for Financial Documents and Social Media with Mermaid diagrams. |
 
 > [!TIP]
-> **Reusing your graph in class:** Notebook **01** and Notebook **02** share the same graph structure (`baseEntityLabel=True`, `include_source=True`). If you already extracted entities in **01**, skip Section 3 of **02** and jump straight to Section 4 (Vector Index Setup) to save API cost and class time.
+> **Zero manual resets:** All three notebooks reset the Neo4j database automatically before building their graph, so you can run `01 → 02 → 03` back-to-back without opening the Neo4j console:
+> - **01** clears the DB in Cell 4 (builds the ML/Attention-paper graph).
+> - **02** clears the DB right after connecting (set `RESET_DATABASE = True` in the reset cell; set it to `False` if you want to reuse an existing graph and skip Section 3).
+> - **03** clears the DB in Cell 7 to avoid LangChain/LlamaIndex `:__Entity__` schema collisions.
 
 ---
 
