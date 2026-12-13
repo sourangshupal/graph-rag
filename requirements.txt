@@ -1,48 +1,63 @@
 # ============================================================
-# GraphRAG Requirements
+# GraphRAG Requirements — December 2026 Standard
 # Python >= 3.12
+# Preferred install: uv sync
+# Note: llama-index-graph-stores-neo4j 0.9.0 pins neo4j<6; uv sync applies
+# the neo4j>=6.3.1,<7 override from pyproject.toml automatically.
 # ============================================================
 
-# ── LangChain Ecosystem ──────────────────────────────────────
-langchain
-langchain-community
-langchain-neo4j
-langchain-openai
-langchain-experimental
-langgraph
+# ── LangChain 1.x & LangGraph Ecosystem ──────────────────────
+langchain>=1.6.0,<2
+langchain-core>=1.9.4,<2
+langchain-classic>=1.1.0,<2
+langchain-community>=0.4.2,<1
+langchain-neo4j>=0.11.0,<1
+langchain-openai>=1.8.9,<2
+langchain-text-splitters>=1.0.0,<2
+langgraph>=1.3.3,<2
 
 # ── LlamaIndex Ecosystem ─────────────────────────────────────
-llama-index
-llama-index-core
-llama-index-graph-stores-neo4j
-llama-index-llms-openai
-llama-index-embeddings-openai
-llama-index-llms-anthropic
-llama-index-llms-ollama
-llama-parse
+llama-index>=0.14.26,<1
+llama-index-core>=0.14.26,<1
+llama-index-graph-stores-neo4j>=0.9.0,<1
+llama-index-llms-openai>=0.9.1,<1
+llama-index-embeddings-openai>=0.8.0,<1
+llama-index-llms-anthropic>=0.10.10
+llama-index-llms-ollama>=0.9.1
+llama-parse>=0.6.94
 
-# ── Graph Database ───────────────────────────────────────────
-neo4j
+# ── Graph Databases & Official GraphRAG SDK ──────────────────
+neo4j>=6.3.1,<7
+neo4j-graphrag[openai,experimental]>=1.24.0,<2
+graphiti-core[falkordb]>=0.32.1,<1
+falkordb>=1.8.2,<2
 
 # ── PDF Processing ───────────────────────────────────────────
-pymupdf
-pypdf
-unstructured[all-docs]
+pymupdf>=2.2
+pypdf>=6.19.0
+unstructured[all-docs]>=0.27.39
 
-# ── Graph Algorithms & Visualization ────────────────────────
-networkx
-graspologic
-pyvis
-matplotlib
-yfiles_jupyter_graphs
+# ── Graph Algorithms & Visualization ─────────────────────────
+networkx>=3.6.1
+igraph>=1.0.0,<2
+leidenalg>=0.12.0,<1
+pyvis>=0.3.2
+matplotlib>=3.10.8
+yfiles-jupyter-graphs>=2.0.0
 
 # ── Evaluation ───────────────────────────────────────────────
-ragas
-deepeval
-datasets
+ragas>=0.4.4,<1
+deepeval>=4.3.7,<5
+datasets>=4.6.0
 
-# ── Utilities ────────────────────────────────────────────────
-python-dotenv
-tiktoken
-json-repair
-tqdm
+# ── Utilities & Notebook Runtime ─────────────────────────────
+beautifulsoup4>=4.14.0
+ipykernel>=7.0.0
+json-repair>=0.58.0
+openai>=3.68.0,<4
+pandas>=2.3.0
+python-dotenv>=1.2.1
+rapidfuzz>=3.12.2,<4
+requests>=2.32.0
+tiktoken>=0.12.0
+tqdm>=4.67.3

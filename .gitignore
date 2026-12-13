@@ -6,14 +6,18 @@ dist/
 wheels/
 *.egg-info
 
-# Virtual environments
-.venv
-.claude
-.deepeval
+# Virtual environments & secrets
+.venv/
 .env
-uv.lock
-main.py
-GraphRAG_Complete_Guide.md
-docs/*
-database_evolution_guide.md
-extras/*
+
+# Local tools & caches
+.claude/
+.deepeval/
+.superpowers/
+.DS_Store
+
+# Course datasets (notebooks download sample PDFs on demand)
+data/
+
+# Runtime artifacts
+graph_communities.png
