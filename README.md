@@ -132,14 +132,17 @@ You can run Neo4j locally with Docker **or** use **Neo4j AuraDB** in the cloud w
 2. Click **Create Instance** → choose **AuraDB Free** → pick a region close to you and click **Create**.
 3. On the **Connection Details** screen (shown once), copy or download your credentials:
    - **Connection URI:** `neo4j+s://<your-instance-id>.databases.neo4j.io`
-   - **Username:** `neo4j`
+   - **Username:** on the current Aura console this defaults to **your instance ID** (e.g. `efa3ecda`); older instances use `neo4j`
    - **Password:** the generated password (save the `.txt` credentials file if offered)
-4. Update your `.env` file:
+4. Update your `.env` file using the exact values from the downloaded credentials file:
    ```env
    NEO4J_URI=neo4j+s://<your-instance-id>.databases.neo4j.io
-   NEO4J_USERNAME=neo4j
+   NEO4J_USERNAME=<from credentials file — often your instance ID>
    NEO4J_PASSWORD=<your-generated-password>
+   NEO4J_DATABASE=<from credentials file — on the current Aura console, your instance ID>
    ```
+   > [!IMPORTANT]
+   > On the current Aura console, the default user database is named after **your instance ID** (e.g. `efa3ecda`), not `neo4j`. If `NEO4J_DATABASE` is unset or set to `neo4j` on a new instance, queries fail with `DatabaseNotFound`. Always copy `NEO4J_USERNAME` and `NEO4J_DATABASE` from your downloaded AuraDB credentials file. On macOS, if Python raises an SSL certificate error, run Jupyter with `SSL_CERT_FILE=$(uv run python -c 'import certifi; print(certifi.where())') uv run jupyter lab`.
 5. Wait ~30–60 seconds until the instance status turns **Running** (green) in the console, then open **Explore** / **Query** in the Aura Console to verify connectivity (`RETURN 1;`).
 
 AuraDB Free includes native vector indexes, full-text search, and **APOC Core** pre-installed — everything Notebooks **01–03** need.

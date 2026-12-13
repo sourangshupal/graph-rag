@@ -23,6 +23,7 @@ neo4j-graphrag[openai,experimental]>=1.24.0,<2
 # ── LlamaIndex Ecosystem ─────────────────────────────────────
 llama-index>=0.14.26,<1
 llama-index-core>=0.14.26,<1
+llama-index-readers-file>=0.5.6
 llama-index-graph-stores-neo4j>=0.9.0,<1
 llama-index-llms-openai>=0.9.1,<1
 llama-index-embeddings-openai>=0.8.0,<1
@@ -43,12 +44,14 @@ yfiles-jupyter-graphs>=2.0.0
 
 # ── Evaluation ───────────────────────────────────────────────
 ragas>=0.4.4,<1
+instructor>=1.11.0
 deepeval>=4.3.7,<5
 datasets>=4.6.0
 
 # ── Utilities & Notebook Runtime ─────────────────────────────
 ipykernel>=7.0.0
 json-repair>=0.58.0
+nest_asyncio>=1.6.0
 openai>=3.68.0,<4
 python-dotenv>=1.2.1
 rapidfuzz>=3.12.2,<4

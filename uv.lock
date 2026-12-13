@@ -891,6 +891,15 @@ wheels = [
 ]
 
 [[package]]
+name = "defusedxml"
+version = "0.7.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/0f/d5/c66da9b79e5bdb124974bfe172b4daf3c984ebd9c2a06e2b8a4dc7331c72/defusedxml-0.7.1.tar.gz", hash = "sha256:1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69", size = 75520, upload-time = "2021-03-08T10:59:26.269Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl", hash = "sha256:a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61", size = 25604, upload-time = "2021-03-08T10:59:24.45Z" },
+]
+
+[[package]]
 name = "deprecated"
 version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1238,6 +1247,7 @@ dependencies = [
     { name = "datasets" },
     { name = "deepeval" },
     { name = "igraph" },
+    { name = "instructor" },
     { name = "ipykernel" },
     { name = "json-repair" },
     { name = "langchain" },
@@ -1253,10 +1263,12 @@ dependencies = [
     { name = "llama-index-core" },
     { name = "llama-index-embeddings-openai" },
     { name = "llama-index-graph-stores-neo4j" },
+    { name = "llama-index-readers-file" },
     { name = "llama-parse" },
     { name = "matplotlib" },
     { name = "neo4j" },
     { name = "neo4j-graphrag", extra = ["experimental", "openai"] },
+    { name = "nest-asyncio" },
     { name = "networkx" },
     { name = "openai" },
     { name = "pymupdf" },
@@ -1276,6 +1288,7 @@ requires-dist = [
     { name = "datasets", specifier = ">=4.6.0" },
     { name = "deepeval", specifier = ">=4.3.7,<5" },
     { name = "igraph", specifier = ">=1.0.0,<2" },
+    { name = "instructor", specifier = ">=1.11.0" },
     { name = "ipykernel", specifier = ">=7.0.0" },
     { name = "json-repair", specifier = ">=0.58.0" },
     { name = "langchain", specifier = ">=1.6.0,<2" },
@@ -1291,10 +1304,12 @@ requires-dist = [
     { name = "llama-index-core", specifier = ">=0.14.26,<1" },
     { name = "llama-index-embeddings-openai", specifier = ">=0.8.0,<1" },
     { name = "llama-index-graph-stores-neo4j", specifier = ">=0.9.0,<1" },
+    { name = "llama-index-readers-file", specifier = ">=0.5.6" },
     { name = "llama-parse", specifier = ">=0.6.94" },
     { name = "matplotlib", specifier = ">=3.10.8" },
     { name = "neo4j", specifier = ">=6.3.1,<7" },
     { name = "neo4j-graphrag", extras = ["openai", "experimental"], specifier = ">=1.24.0,<2" },
+    { name = "nest-asyncio", specifier = ">=1.6.0" },
     { name = "networkx", specifier = ">=3.6.1" },
     { name = "openai", specifier = ">=3.68.0,<4" },
     { name = "pymupdf", specifier = ">=2.2" },
@@ -2399,6 +2414,23 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/05/8a/5639e07c2c7b8c5386cc40743b4db07b217e0d5f781ba3794a53db615a5c/llama_index_llms_openai-0.9.1.tar.gz", hash = "sha256:b64dc0680d27dd99322c3bd81b670ca063ac86654fabbcde381152a88e5b2e5c", size = 27961, upload-time = "2026-12-02T20:08:29.962Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/43/0c/25dc53e52643800479dae7e67e0f1e5cac0935e6eac3879a97770bef879c/llama_index_llms_openai-0.9.1-py3-none-any.whl", hash = "sha256:151141f81982b326e5a6f1195e75e14728b70b76bf87ef6e2287e3fb6dce9cad", size = 28986, upload-time = "2026-12-02T20:08:29.207Z" },
+]
+
+[[package]]
+name = "llama-index-readers-file"
+version = "0.8.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "beautifulsoup4" },
+    { name = "defusedxml" },
+    { name = "llama-index-core" },
+    { name = "pandas" },
+    { name = "pypdf" },
+    { name = "striprtf" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e9/aa/acfb1447fcbcec18176b0d3eb561b9d2fe3b353ba7f5b9b5cb2d13cdb922/llama_index_readers_file-0.8.0.tar.gz", hash = "sha256:39c26e4032b2db3c586191ccdf86cf45023964187a67c72af4bf1349565b081b", size = 32770, upload-time = "2026-11-14T02:25:30.006Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d7/dd/2126d9547b4099a47b52f932d5b668d6d98b5538405c04845a33120a8c4e/llama_index_readers_file-0.8.0-py3-none-any.whl", hash = "sha256:c92c324af5586b675313192c8d492a1e940b878893afcc568af9d4875fc242eb", size = 52074, upload-time = "2026-11-14T02:25:28.98Z" },
 ]
 
 [[package]]
@@ -5476,6 +5508,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/28/e3/55dcc2cfbc3ca9c29519eb6884dd1415ecb53b0e934862d3559ddcb7e20b/stack_data-0.6.3.tar.gz", hash = "sha256:836a778de4fec4dcd1dcd89ed8abff8a221f58308462e1c4aa2a3cf30148f0b9", size = 44707, upload-time = "2023-09-30T13:58:05.479Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f1/7b/ce1eafaf1a76852e2ec9b22edecf1daa58175c090266e9f6c64afcd81d91/stack_data-0.6.3-py3-none-any.whl", hash = "sha256:d5558e0c25a4cb0853cddad3d77da9891a08cb85dd9f9f91b9f8cd66e511e695", size = 24521, upload-time = "2023-09-30T13:58:03.53Z" },
+]
+
+[[package]]
+name = "striprtf"
+version = "0.0.26"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/25/20/3d419008265346452d09e5dadfd5d045b64b40d8fc31af40588e6c76997a/striprtf-0.0.26.tar.gz", hash = "sha256:fdb2bba7ac440072d1c41eab50d8d74ae88f60a8b6575c6e2c7805dc462093aa", size = 6258, upload-time = "2023-07-20T14:30:36.29Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a3/cf/0fea4f4ba3fc2772ac2419278aa9f6964124d4302117d61bc055758e000c/striprtf-0.0.26-py3-none-any.whl", hash = "sha256:8c8f9d32083cdc2e8bfb149455aa1cc5a4e0a035893bedc75db8b73becb3a1bb", size = 6914, upload-time = "2023-07-20T14:30:35.338Z" },
 ]
 
 [[package]]

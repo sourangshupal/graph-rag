@@ -39,6 +39,9 @@ dependencies = [
     "tqdm>=4.67.3",
     "unstructured[all-docs]>=0.27.39",
     "yfiles-jupyter-graphs>=2.0.0",
+    "instructor>=1.11.0",
+    "nest-asyncio>=1.6.0",
+    "llama-index-readers-file>=0.5.6",
 ]
 
 [tool.uv]
