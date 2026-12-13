@@ -371,7 +371,6 @@ pip install "langchain-neo4j>=0.11.0,<1" "langchain-openai>=1.8.9,<2" "langgraph
 pip install "neo4j>=6.3.1,<7" "neo4j-graphrag[openai,experimental]>=1.24.0,<2"
 pip install "llama-index>=0.14.26,<1" "llama-index-graph-stores-neo4j>=0.9.0,<1"
 pip install "igraph>=1.0.0,<2" "leidenalg>=0.12.0,<1" "networkx>=3.6.1"
-pip install "graphiti-core[falkordb]>=0.32.1,<1"  # Patches CVE-2026-32247 (<0.28.2)
 pip install "pypdf>=6.19.0" "pymupdf>=2.2" "unstructured[all-docs]>=0.27.39"
 pip install "ragas>=0.4.4,<1" "deepeval>=4.3.7,<5"
 pip install "yfiles-jupyter-graphs>=2.0.0"
@@ -395,7 +394,6 @@ pip install "yfiles-jupyter-graphs>=2.0.0"
 ### Ecosystem Status Notes (December 2026)
 
 - **Microsoft `graphrag`**: v3.3.0 (Oct 2026) is in maintenance mode (security/bug fixes only). Use it for the reference architecture (Local / Global / DRIFT / Basic); LazyGraphRAG remains the low-cost research direction.
-- **Temporal / Agent Memory**: `graphiti-core` 0.32.1 + FalkorDB 1.8 provides bi-temporal knowledge graphs (`valid_at` / `invalid_at`) for streaming facts and agent memory.
 - **Neo4j 2026.01+**: supports native in-index vector pre-filtering via the Cypher `SEARCH` clause with `filterable_properties`.
 - **Community Detection**: `igraph` + `leidenalg` replaces unmaintained `graspologic` (which pinned `numpy<2` and `python<3.13`).
 
