@@ -16,9 +16,6 @@ wheels/
 .superpowers/
 .DS_Store
 
-# Course datasets (notebooks download sample PDFs on demand)
-data/
-
 # Runtime artifacts
 graph_communities.png
 extraction_stats.png

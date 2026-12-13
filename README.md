@@ -169,16 +169,17 @@ NEO4J_PASSWORD=password
 ```
 </details>
 
-### 6. Prepare Sample Documents (Optional)
+### 6. Sample Documents (Included in the Repo)
 
-```bash
-mkdir -p data
-# Optional: download the Attention Is All You Need paper for Notebook 01
-curl -L https://arxiv.org/pdf/1706.03762 -o data/attention_is_all_you_need.pdf
-```
+Both course PDFs are bundled in [`data/`](data/), so **no manual download is required** after cloning:
 
-- **Notebook 01** automatically falls back to an in-memory version of the Attention paper if the PDF is missing — it runs out of the box.
-- **Notebooks 02 & 03** expect a PDF at `PDF_PATH` (default: `data/Understanding_Climate_Change.pdf`). Drop your own PDF into `data/` and update the `PDF_PATH` constant in Cell 3.
+| File | Used in | Description |
+|------|---------|-------------|
+| `data/attention_is_all_you_need.pdf` | **01** | *Attention Is All You Need* (Vaswani et al., 2017) — 15-page ML research paper for schema-constrained KG extraction and entity deduplication. |
+| `data/Understanding_Climate_Change.pdf` | **02**, **03** | 33-page climate-change guide matching the climate ontology and sample questions in the LangChain and LlamaIndex pipelines. |
+
+> [!TIP]
+> **Want to use your own PDF?** Drop it into `data/` and update `PDF_PATH` in Cell 3 of the notebook. Notebook 01 also has a built-in in-memory fallback if its PDF is ever missing.
 
 ### 7. Launch Jupyter
 
@@ -228,7 +229,7 @@ graph-rag/
 ├── 05_graphrag_ontologies.md         # Reference: domain ontology templates
 ├── assets/
 │   └── graphrag_pipeline.png         # Architecture diagram
-├── data/                             # Local PDFs (git-ignored)
+├── data/                             # Bundled course PDFs (Attention paper + Climate guide)
 ├── .env.example                      # Environment template
 ├── pyproject.toml                    # uv project + neo4j>=6.3.1 override
 ├── requirements.txt                  # pip-compatible dependency list
@@ -263,7 +264,7 @@ Neo4j is not running locally. Start Docker Desktop and run the `docker run --nam
 <details>
 <summary><strong>❌ <code>FileNotFoundError: PDF not found at 'data/...'</code></strong></summary>
 
-Place your source PDF inside the `data/` folder and update `PDF_PATH` in the configuration cell. Notebook 01 works without a PDF via its built-in fallback.
+The sample PDFs are included in `data/` on the `GraphRAG` branch — make sure you cloned with `--branch GraphRAG` (or pulled the latest commit). If you are using your own PDF, place it inside `data/` and update `PDF_PATH` in the configuration cell.
 </details>
 
 <details>
