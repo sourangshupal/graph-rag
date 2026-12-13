@@ -1,68 +1,254 @@
-# GraphRAG Class — December 2026
+<div align="center">
 
-A focused, hands-on GraphRAG session: **Documents → Knowledge Graph → Hybrid Retrieval → Global Community Summaries** using LangChain 1.x, LangGraph, LlamaIndex, and Neo4j 2026.x.
+# 🕸️ GraphRAG: From Documents to Knowledge Graphs
+
+**A hands-on, production-oriented GraphRAG curriculum built on LangChain 1.x, LangGraph, LlamaIndex, and Neo4j 2026.x.**
+
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![LangChain](https://img.shields.io/badge/LangChain-1.6-1C3C3C?logo=langchain&logoColor=white)](https://python.langchain.com/)
+[![Neo4j](https://img.shields.io/badge/Neo4j-2026.x-4581C3?logo=neo4j&logoColor=white)](https://neo4j.com/)
+[![LlamaIndex](https://img.shields.io/badge/LlamaIndex-0.14.26-7C3AED)](https://docs.llamaindex.ai/)
+[![GraphRAG SDK](https://img.shields.io/badge/neo4j--graphrag-1.24-F97316)](https://neo4j.com/docs/neo4j-graphrag-python/)
+[![Branch](https://img.shields.io/badge/Branch-GraphRAG-22C55E)](https://github.com/sourangshupal/graph-rag/tree/GraphRAG)
+
+[Overview](#-overview) · [Curriculum](#️-class-curriculum) · [Quickstart](#-quickstart) · [Notebooks](#-notebook-walkthrough) · [Troubleshooting](#-troubleshooting)
+
+</div>
+
+![GraphRAG Architecture](assets/graphrag_pipeline.png)
 
 ---
 
-## Class Materials (in teaching order)
+## 📖 Overview
 
-| Order | File | Time | What you will learn |
-|-------|------|------|---------------------|
-| **01** | `01_kg_from_documents.ipynb` | 35–40 min | **Build the Knowledge Graph**: PDF/Text/JSON loading, chunk size trade-offs, schema-constrained `LLMGraphTransformer`, inspecting raw triples, 3-stage entity deduplication, provenance (`MENTIONED_IN`), and graph quality metrics. |
-| **02** | `02_graphrag_langchain.ipynb` | 45 min | **Hybrid GraphRAG Retrieval**: Vector + BM25 search (`Neo4jVector`), entity → k-hop Cypher traversal (`GraphRetriever`), RRF fusion (`EnsembleRetriever`), LangGraph routing (simple / relational / complex), official `neo4j-graphrag` `ToolsRetriever`, and RAGAS evaluation. |
-| **03** | `03_graphrag_llamaindex.ipynb` | 25–30 min | **Global GraphRAG**: `PropertyGraphIndex`, hierarchical Leiden community detection (`igraph` + `leidenalg`), LLM community summaries, and Local vs Global vs Hybrid query modes. |
-| Ref | `04_graphrag_complete_guide.md` | Reference | Why Vector RAG fails, Local / Global / DRIFT / Basic search, LazyGraphRAG, pros/cons, and when to use GraphRAG. |
-| Ref | `05_graphrag_ontologies.md` | Reference | Production domain ontologies (Financial Documents & Social Media) with Mermaid diagrams. |
+Traditional vector RAG retrieves text chunks by semantic similarity — and struggles the moment a question requires **connecting the dots across entities** (*"How does X relate to Y via Z?"*) or **summarizing an entire corpus** (*"What are the main themes in this document?"*).
 
-> **Teaching tip**: Keep the focus on the **graph concepts** (ontology, entity resolution, multi-hop traversal, RRF fusion, Leiden communities) rather than LangChain/LlamaIndex boilerplate. In **02**, skip re-running Section 3 (KG Construction) if you already built the graph in **01** — start from Section 4.
+This repository walks through **GraphRAG (Graph Retrieval-Augmented Generation)** end-to-end: extracting structured knowledge graphs from unstructured documents, combining graph traversal with vector + keyword search, and clustering entities into thematic communities for global sensemaking.
+
+> [!NOTE]
+> **Focus on the graph, not the framework plumbing.** Every notebook is designed to teach ontology design, entity resolution, multi-hop traversal, reciprocal rank fusion, and Leiden communities — using the **December 2026** stable library stack.
 
 ---
 
-## Setup
+## 🗺️ Class Curriculum
 
-**1. Install dependencies (recommended: `uv`)**
+```mermaid
+flowchart LR
+    A["📄 Raw Documents<br/>PDF · Text · JSON"] --> B["01 · Build the KG<br/>Extract → Deduplicate → Neo4j"]
+    B --> C["02 · Hybrid Retrieval<br/>Vector + BM25 + k-Hop Cypher"]
+    C --> D["03 · Global GraphRAG<br/>Leiden Communities → Summaries"]
+    D --> E["🧠 Grounded, Explainable<br/>LLM Answers"]
+```
+
+| # | File | Duration | Core Focus |
+|---|------|----------|------------|
+| **01** | [`01_kg_from_documents.ipynb`](01_kg_from_documents.ipynb) | 35–40 min | **Knowledge Graph Construction** — chunking trade-offs, schema-constrained `LLMGraphTransformer`, inspecting raw triples, 3-stage entity deduplication, provenance, and graph quality metrics. |
+| **02** | [`02_graphrag_langchain.ipynb`](02_graphrag_langchain.ipynb) | 45 min | **Hybrid Retrieval & Routing** — `Neo4jVector` (vector + BM25), k-hop `GraphRetriever`, `EnsembleRetriever` (RRF), LangGraph router, official `neo4j-graphrag` `ToolsRetriever`, and RAGAS evaluation. |
+| **03** | [`03_graphrag_llamaindex.ipynb`](03_graphrag_llamaindex.ipynb) | 25–30 min | **Global GraphRAG** — `PropertyGraphIndex`, hierarchical Leiden community detection (`igraph` + `leidenalg`), LLM community summaries, and Local vs Global vs Hybrid query modes. |
+| 📚 | [`04_graphrag_complete_guide.md`](04_graphrag_complete_guide.md) | Reference | Why vector RAG fails, Local / Global / DRIFT / Basic search, LazyGraphRAG, pros/cons, and decision matrix. |
+| 📚 | [`05_graphrag_ontologies.md`](05_graphrag_ontologies.md) | Reference | Production domain ontologies for Financial Documents and Social Media with Mermaid diagrams. |
+
+> [!TIP]
+> **Reusing your graph in class:** Notebook **01** and Notebook **02** share the same graph structure (`baseEntityLabel=True`, `include_source=True`). If you already extracted entities in **01**, skip Section 3 of **02** and jump straight to Section 4 (Vector Index Setup) to save API cost and class time.
+
+---
+
+## 🛠️ Tech Stack (December 2026)
+
+| Layer | Library / Version | Role |
+|-------|-------------------|------|
+| **Graph Extraction** | `langchain-neo4j` ≥ 0.11 | `LLMGraphTransformer` for schema-constrained entity & relationship extraction |
+| **Official GraphRAG SDK** | `neo4j-graphrag` ≥ 1.24 | `HybridCypherRetriever`, `Text2CypherRetriever`, `ToolsRetriever`, `SimpleKGPipeline` |
+| **Graph Database** | `neo4j` ≥ 6.3 (Neo4j 2025.x / 2026.x) | Property graph storage, Cypher traversal, vector + full-text indexes |
+| **Hybrid Retrieval** | `langchain-classic` ≥ 1.1 | `EnsembleRetriever` with Reciprocal Rank Fusion (RRF) |
+| **Workflow Routing** | `langgraph` ≥ 1.3 | `StateGraph` conditional routing (simple / relational / complex) |
+| **Community GraphRAG** | `llama-index` ≥ 0.14.26 | `PropertyGraphIndex` + `SchemaLLMPathExtractor` |
+| **Community Detection** | `igraph` ≥ 1.0 + `leidenalg` ≥ 0.12 | Hierarchical Leiden clustering (replaces unmaintained `graspologic`) |
+| **Evaluation** | `ragas` ≥ 0.4.4 · `deepeval` ≥ 4.3 | Reference-free Faithfulness and Answer Relevancy |
+| **Models** | OpenAI `gpt-4.1-mini` · `gpt-4o` | Cost-efficient extraction (`gpt-4.1-mini`) + synthesis (`gpt-4o`) |
+
+---
+
+## 🚀 Quickstart
+
+### 1. Prerequisites
+
+- **Python ≥ 3.12** (pinned in `.python-version`)
+- **[`uv`](https://docs.astral.sh/uv/getting-started/installation/)** (recommended) or `pip`
+- **Docker** (for local Neo4j) or a free **[Neo4j AuraDB](https://neo4j.com/cloud/aura/)** instance
+- An **[OpenAI API key](https://platform.openai.com/api-keys)**
+
+### 2. Clone the Repository
+
+```bash
+git clone --branch GraphRAG https://github.com/sourangshupal/graph-rag.git
+cd graph-rag
+```
+
+### 3. Install Dependencies
+
+**Option A — `uv` (recommended, uses the locked `uv.lock`)**
 ```bash
 uv sync
 ```
-This creates `.venv` with the locked December 2026 stack and applies the `neo4j>=6.3.1,<7` override in `pyproject.toml` (needed because `llama-index-graph-stores-neo4j` 0.9.0 still declares `neo4j<6` in its metadata, though it uses APIs unchanged in driver 6.x).
 
-If using `pip` instead:
+**Option B — standard `pip` + `venv`**
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python3.12 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**2. Configure `.env`**
+> [!IMPORTANT]
+> `llama-index-graph-stores-neo4j` 0.9.0 still declares `neo4j<6` in its package metadata. `uv sync` automatically applies the documented `neo4j>=6.3.1,<7` override from `pyproject.toml` (LlamaIndex only uses driver APIs unchanged in 6.x). If you run `uv pip check`, you will see one informational warning for that upstream pin — it is expected and safe.
+
+### 4. Configure Environment Variables
+
 ```bash
 cp .env.example .env
 ```
-Fill in:
-- `OPENAI_API_KEY` — your OpenAI API key
-- `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` — local Neo4j or AuraDB connection
-- Optional: `MODEL_EXTRACT` (default `gpt-4.1-mini`) and `MODEL_GENERATE` (default `gpt-4o`)
 
-**3. Start Neo4j**
-- **Local Docker (Neo4j 2025.x / 2026.x)**:
-  ```bash
-  docker run --name neo4j -p 7474:7474 -p 7687:7687 \
-    -e NEO4J_AUTH=neo4j/password neo4j:latest
-  ```
-  Browser UI: http://localhost:7474 (login: `neo4j` / `password`).
-- **Cloud**: [Neo4j AuraDB Free](https://neo4j.com/cloud/aura/) — use the `neo4j+s://...` URI from the Aura console.
+Edit `.env` with your credentials:
 
-**4. Add a PDF (optional)**
-- `01_kg_from_documents.ipynb` uses an in-memory Attention paper fallback if `./data/attention_is_all_you_need.pdf` is missing, so it runs out of the box.
-- For `02` and `03`, place your PDF in `./data/` and set `PDF_PATH` (e.g. `data/Understanding_Climate_Change.pdf`).
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `OPENAI_API_KEY` | ✅ | — | Your OpenAI API key (`sk-...`) |
+| `NEO4J_URI` | ✅ | `bolt://localhost:7687` | Local Bolt URI, or `neo4j+s://<id>.databases.neo4j.io` for AuraDB |
+| `NEO4J_USERNAME` | ✅ | `neo4j` | Neo4j username |
+| `NEO4J_PASSWORD` | ✅ | — | Neo4j password |
+| `NEO4J_DATABASE` | ➖ | `neo4j` | Target database name |
+| `MODEL_EXTRACT` | ➖ | `gpt-4.1-mini` | Model used for bulk entity/relationship extraction |
+| `MODEL_GENERATE` | ➖ | `gpt-4o` | Model used for final answer synthesis |
+| `LLAMA_CLOUD_API_KEY` | ➖ | *(empty)* | Optional LlamaParse key for layout-aware PDF parsing |
+
+### 5. Start Neo4j
+
+**Local Docker (Neo4j 2026.x)**
+```bash
+docker run --name neo4j -p 7474:7474 -p 7687:7687 \
+  -e NEO4J_AUTH=neo4j/password neo4j:latest
+```
+Open **Neo4j Browser** at [http://localhost:7474](http://localhost:7474) and log in with `neo4j` / `password`.
+
+**Cloud (AuraDB Free)**
+Create a free instance in the [Neo4j Aura console](https://console.neo4j.io/), copy the `neo4j+s://...` connection URI and generated password into `.env`.
+
+### 6. Prepare Sample Documents (Optional)
+
+```bash
+mkdir -p data
+# Optional: download the Attention Is All You Need paper for Notebook 01
+curl -L https://arxiv.org/pdf/1706.03762 -o data/attention_is_all_you_need.pdf
+```
+
+- **Notebook 01** automatically falls back to an in-memory version of the Attention paper if the PDF is missing — it runs out of the box.
+- **Notebooks 02 & 03** expect a PDF at `PDF_PATH` (default: `data/Understanding_Climate_Change.pdf`). Drop your own PDF into `data/` and update the `PDF_PATH` constant in Cell 3.
+
+### 7. Launch Jupyter
+
+```bash
+uv run jupyter lab
+# or, with an activated venv:
+jupyter lab
+```
+
+Open the notebooks in order: **`01` → `02` → `03`**.
 
 ---
 
-## Key Concepts to Watch For
-1. **Why vector RAG fails**: Multi-hop relationship queries (*"How does X relate to Y?"*) and corpus-wide themes (*"What are the main topics?"*).
-2. **Entity deduplication**: Why `"Ashish Vaswani"` and `"A. Vaswani"` must be merged before storage or multi-hop paths break.
-3. **Hybrid beats either alone**: BM25 catches exact terms, vectors catch paraphrases, and graph traversal follows explicit relationships.
-4. **Explainability**: Always print the retrieved graph path / generated Cypher before the final LLM answer.
+## 📓 Notebook Walkthrough
+
+### `01_kg_from_documents.ipynb` — Build a High-Quality Knowledge Graph
+- Load **PDF**, **Markdown/Text**, and **JSON** (flattened to natural-language prose) into a unified chunk stream.
+- Compare chunk sizes (512 vs 1024+ tokens) and inspect raw `GraphDocument` triples before cleaning.
+- Solve the **entity fragmentation problem** (`"Ashish Vaswani"` vs `"A. Vaswani"` vs `"Vaswani et al."`) with a 3-stage pipeline: string normalization → embedding cosine similarity (≥ 0.92) → triple consolidation.
+- Store in Neo4j with `baseEntityLabel=True` and `include_source=True` (`(:__Entity__)-[:MENTIONED_IN]->(:Document)`), then measure isolation rate, average degree, and hub nodes.
+
+### `02_graphrag_langchain.ipynb` — Hybrid Retrieval & Agentic Routing
+- Build a dual index on Neo4j: **vector + BM25 keyword** over source chunks, and **full-text + k-hop traversal** over graph entities.
+- Merge ranked lists with `EnsembleRetriever` (60% structural / 40% semantic) using Reciprocal Rank Fusion.
+- Route queries with **LangGraph**:
+  - `simple` → Vector search
+  - `relational` → Read-only Text-to-Cypher (with write-keyword guardrails)
+  - `complex` → Hybrid ensemble
+- Compare hand-written routing with Neo4j's official **`ToolsRetriever`**, which exposes `HybridCypherRetriever` and `Text2CypherRetriever` as LLM tools.
+- Evaluate grounding and relevance with RAGAS (`ragas.metrics.collections`).
+
+### `03_graphrag_llamaindex.ipynb` — Global GraphRAG with Community Summaries
+- Extract typed triples with `SchemaLLMPathExtractor` and index them via `PropertyGraphIndex`.
+- Export triplets to NetworkX and run **hierarchical Leiden community detection** (`igraph` + `leidenalg`).
+- Generate LLM summaries per community and query in **Local**, **Global**, or **Hybrid** mode — answering corpus-wide thematic questions that top-K vector search misses.
 
 ---
 
-*KrishAI Technologies — Senior AI Consultant | December 2026*
+## 📁 Repository Structure
+
+```text
+graph-rag/
+├── 01_kg_from_documents.ipynb        # Step 1: KG construction & deduplication
+├── 02_graphrag_langchain.ipynb       # Step 2: Hybrid retrieval & LangGraph routing
+├── 03_graphrag_llamaindex.ipynb      # Step 3: Global GraphRAG & Leiden communities
+├── 04_graphrag_complete_guide.md     # Reference: theory, modes & decision matrix
+├── 05_graphrag_ontologies.md         # Reference: domain ontology templates
+├── assets/
+│   └── graphrag_pipeline.png         # Architecture diagram
+├── data/                             # Local PDFs (git-ignored)
+├── .env.example                      # Environment template
+├── pyproject.toml                    # uv project + neo4j>=6.3.1 override
+├── requirements.txt                  # pip-compatible dependency list
+└── uv.lock                           # Reproducible lockfile
+```
+
+---
+
+## 🧠 Key Takeaways
+
+1. **Garbage in, garbage out:** Entity deduplication before Neo4j storage is what makes multi-hop traversal reliable.
+2. **Hybrid beats either signal alone:** BM25 finds exact terms, vectors capture paraphrases, and graph edges capture explicit relationships.
+3. **Explainability is a first-class feature:** Print the generated Cypher and traversed graph paths alongside the final answer.
+4. **Match the tool to the question:** Use vector RAG for simple lookups, local graph traversal for relationships, and community summaries for global themes.
+
+---
+
+## 🩺 Troubleshooting
+
+<details>
+<summary><strong>❌ <code>AuthenticationError: 401 - Incorrect API key provided</code></strong></summary>
+
+Your `OPENAI_API_KEY` in `.env` is missing, expired, or revoked. Generate a new key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys) and restart the Jupyter kernel after saving `.env`.
+</details>
+
+<details>
+<summary><strong>❌ <code>ConnectionRefusedError: [Errno 61] Connection refused</code> on port 7687</strong></summary>
+
+Neo4j is not running locally. Start Docker Desktop and run the `docker run --name neo4j ...` command from Step 5, or switch `NEO4J_URI` to your AuraDB `neo4j+s://` endpoint.
+</details>
+
+<details>
+<summary><strong>❌ <code>FileNotFoundError: PDF not found at 'data/...'</code></strong></summary>
+
+Place your source PDF inside the `data/` folder and update `PDF_PATH` in the configuration cell. Notebook 01 works without a PDF via its built-in fallback.
+</details>
+
+<details>
+<summary><strong>⚠️ GPT-5 reasoning models reject <code>temperature=0</code> or <code>max_tokens</code></strong></summary>
+
+The default models (`gpt-4.1-mini` and `gpt-4o`) accept `temperature=0`. If you switch to a GPT-5 reasoning model, omit `temperature` (use default `1`), use `max_completion_tokens` instead of `max_tokens`, and set `reasoning_effort="low"` for extraction tasks.
+</details>
+
+---
+
+## 📚 References
+
+- **Microsoft Research:** [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://arxiv.org/abs/2404.16130) (Edge et al., 2024)
+- **Neo4j:** [GraphRAG Python Package Documentation](https://neo4j.com/docs/neo4j-graphrag-python/) · [GraphRAG Manifesto](https://neo4j.com/blog/genai/graphrag-manifesto/)
+- **LangChain:** [Neo4j Integration Docs](https://python.langchain.com/docs/integrations/graphs/neo4j_cypher)
+- **LlamaIndex:** [Property Graph Index Guide](https://docs.llamaindex.ai/en/stable/module_guides/indexing/lpg_index_guide/)
+
+---
+
+<div align="center">
+
+Built with ❤️ by **KrishAI Technologies** · Senior AI Consultant · Updated December 2026
+
+</div>
